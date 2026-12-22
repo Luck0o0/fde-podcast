@@ -7,15 +7,125 @@
     <link>https://luck0o0.github.io/fde-podcast/</link>
     <atom:link href="https://luck0o0.github.io/fde-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
-    <description>腾讯云人工智能前沿部署工程师（FDE）认证课程通勤备考播客（双人对话版：小宇 × 老陈）。</description>
+    <description>腾讯云人工智能前沿部署工程师（FDE）认证课程全 12 章通勤备考播客（双人对话版：小宇 × 老陈）。</description>
     <itunes:author>小宇 × 老陈</itunes:author>
-    <itunes:summary>腾讯云人工智能前沿部署工程师（FDE）认证课程通勤备考播客（双人对话版：小宇 × 老陈）。</itunes:summary>
+    <itunes:summary>腾讯云人工智能前沿部署工程师（FDE）认证课程全 12 章通勤备考播客（双人对话版：小宇 × 老陈）。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:category text="Education" />
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>EP12｜收官大串讲：21 个最常问的关键问题 FAQ（考前速查）</title>
+      <description>角色认知、项目推进、能力沉淀、产品操作排障、管理端与 WMA 五组 21 问全汇总及结课岗位上手五步清单。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep12.mp3" length="3137036" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep12-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:49:00 GMT</pubDate>
+      <itunes:episode>12</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>392</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP11｜压轴实战案例：企业 CFO 财务结算审核（先证明，再放权）</title>
+      <description>先证明再放权与平行评测、四阶段落地复盘、审核领域范式 SOP 七步法、五件事迁移判据、六类沉淀资产与真实成果数据，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep11.mp3" length="3054071" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep11-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:48:30 GMT</pubDate>
+      <itunes:episode>11</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>382</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP10｜安全治理与护栏：约束三层模型、权限与审批、三段式日志与三类护栏</title>
+      <description>约束三层模型、数据边界三步、最小权限与动作三级审批、三段式日志、评测门槛、三类护栏、人工兜底与上线八问，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep10.mp3" length="3305683" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep10-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:47:00 GMT</pubDate>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>413</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP09｜12 周 FDE 养成计划：放大器原则、四阶段节奏、四道 Gate 与工具边界</title>
+      <description>放大器不是替代者三条分支、12 周四阶段、四道 Gate 终审与教练闭环、工具边界清单、岗位上手五步，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep09.mp3" length="3190117" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep09-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:45:00 GMT</pubDate>
+      <itunes:episode>9</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>399</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP08｜沉淀：双向蒸馏、三态溯源、成本曲线与信任四问</title>
+      <description>项目总结 vs 可复用资产、双向蒸馏、Skill 两层结构、三态溯源与四条红线、成本曲线、冷启动四铁律、信任四问与载体三件套，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep08.mp3" length="3379453" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep08-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:44:00 GMT</pubDate>
+      <itunes:episode>8</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>422</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP07｜交付：做成、且验得动——PEV 闭环、四维验收、死亡谷与范围控制</title>
+      <description>PEV 交付闭环、四维验收与合规一票否决、L0-L4 成熟度与 L1→L2 死亡谷、范围控制四纪律、Land and Expand 四阶段，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep07.mp3" length="3526156" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep07-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:43:00 GMT</pubDate>
+      <itunes:episode>7</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>441</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP06｜进场实战：三层下挖真需求、隐性流程、Demo 语言与破一线抵触</title>
+      <description>三层下挖法与加 AI vs AI Native、隐性流程信号与三步挖掘、L1-L3 Demo、破一线抵触三步法与中层硬骨头、场景六维打分，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep06.mp3" length="4208475" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep06-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:42:00 GMT</pubDate>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>526</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP05｜管住 AI、让 AI 自己跑：企业后台、权限优先级与 WMA 积分口径</title>
+      <description>三端分工与统一底座、企业版三档部署选型、能力下发与权限优先级、企业级连接器、WMA 心智模型与积分口径、度量审计，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep05.mp3" length="4897062" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep05-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:41:00 GMT</pubDate>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>612</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP04｜WorkBuddy 上手实操：五区域、建技能、造专家、接 MCP 与 4 小时闭环</title>
+      <description>客户端五区域与第一个任务、Skill 两条路线与关键字段、专属专家与后台治理、MCP 两级配置、自动化与 4 小时闭环演练，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep04.mp3" length="4233134" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep04-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:39:00 GMT</pubDate>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>529</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>EP03｜把 Demo 变成系统：Prompt、上下文、Harness、Loop 与 MCP 认证</title>
+      <description>Prompt 五要素、上下文选而不是全塞、Harness 五件套、Agent Loop 四环节与退出条件、MCP 三种认证选型与现场排障，附快问快答。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep03.mp3" length="5106878" type="audio/mpeg" />
+      <guid isPermaLink="false">fde-podcast-ep03-v1</guid>
+      <pubDate>Tue, 22 Dec 2026 01:38:00 GMT</pubDate>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>638</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>EP02｜五款重点产品怎么选？WorkBuddy、Code、ADP、Miora、Ardot 全地图</title>
-      <description>腾讯云 AI 重点产品定位、选型三问、WorkBuddy 三层递进与四类资产、Miora/Ardot 分工、客户落地四层门槛与三层赋能体系，附结尾快问快答。</description>
+      <description>腾讯云 AI 五款重点产品定位、选型三问、WorkBuddy 三层递进与四类资产、Miora/Ardot 分工、四层落地门槛与三层赋能体系，附快问快答。</description>
       <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep02.mp3" length="6743815" type="audio/mpeg" />
       <guid isPermaLink="false">fde-podcast-ep02-v2</guid>
       <pubDate>Mon, 21 Dec 2026 05:45:00 GMT</pubDate>
@@ -26,7 +136,7 @@
     </item>
     <item>
       <title>EP01｜什么是真 FDE？Echo 与 Delta、三大陷阱与组织归属</title>
-      <description>FDE 本质定义与三步闭环、真假 FDE 试金石、Echo/Delta 能力与协作边界、三大陷阱及组织归属与双 50% 考核，附结尾快问快答。</description>
+      <description>FDE 本质定义与三步闭环、真假 FDE 试金石、Echo/Delta 能力与协作边界、三大陷阱及组织归属与双 50% 考核，附快问快答。</description>
       <enclosure url="https://luck0o0.github.io/fde-podcast/audio/ep01.mp3" length="9292112" type="audio/mpeg" />
       <guid isPermaLink="false">fde-podcast-ep01-v2</guid>
       <pubDate>Mon, 21 Dec 2026 05:40:00 GMT</pubDate>

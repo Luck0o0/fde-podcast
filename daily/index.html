@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>每日 bot 汇总</title>
+  <link rel="alternate" type="application/rss+xml" title="每日 bot 汇总 RSS" href="./feed.xml" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));
+      line-height: 1.55;
+    }
+    .container { max-width: 640px; margin: 0 auto; padding-top: 24px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .rss-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .player-card {
+      background: linear-gradient(145deg, #1e293b 0%, #162033 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: max(12px, env(safe-area-inset-top));
+      z-index: 10;
+    }
+    .now-label { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+    .now-title { font-size: 17px; font-weight: 650; margin-bottom: 14px; }
+    .progress-wrap { margin-bottom: 14px; }
+    input[type="range"].seek {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 56px;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #082f49;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+    .play-btn:active { transform: scale(0.95); }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .episode {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .episode.active {
+      border-color: var(--accent);
+      background: #1b2a41;
+    }
+    .ep-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .ep-num { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .ep-title { font-size: 16px; font-weight: 650; }
+    .ep-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .ep-play-tag {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    details.notes {
+      margin-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 10px;
+    }
+    details.notes summary {
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    details.notes ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    details.notes li { margin-bottom: 4px; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">每晚汇总</span>
+        <h1>每日 bot 汇总</h1>
+        <p class="subtitle">ProductHunt、kk 和搞钱🐔 当天收集的资讯 · 双人对话</p>
+      </div>
+      <a class="rss-btn" href="./feed.xml" target="_blank" rel="noopener">RSS 订阅</a>
+    </header>
+
+    <section class="player-card" aria-label="播客播放器">
+      <div class="now-label" id="nowLabel">准备播放</div>
+      <div class="now-title" id="nowTitle">每日 bot 汇总</div>
+      <div class="progress-wrap">
+        <input id="seekBar" class="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+        <div class="time-row">
+          <span id="curTime">00:00</span>
+          <span id="durTime">00:00</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="speedBtn" type="button">1.0x</button>
+        <button class="ctrl-btn" id="backBtn" type="button">-15s</button>
+        <button class="play-btn" id="playBtn" type="button" aria-label="播放或暂停">▶</button>
+        <button class="ctrl-btn" id="fwdBtn" type="button">+30s</button>
+        <button class="ctrl-btn" id="nextBtn" type="button">下一集</button>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <div class="section-title">剧集列表（新的在前）</div>
+    <div id="episodeList"></div>
+
+    <footer>
+      支持断点续播 · <a href="./feed.xml">RSS 订阅地址</a>
+    </footer>
+  </div>
+
+  <script>
+    const EPISODES = [
+      {
+        "id": "2026-12-30",
+        "num": "2026-12-30 · 第 2 期",
+        "title": "PptxGenJS 年会互动 PPT、RAGFlow、RAEA 与 SongLoft",
+        "duration": "05:54",
+        "size": "2.7 MB",
+        "src": "./audio/2026-12-30.mp3",
+        "notes": [
+          "用 PptxGenJS 批量做年会和春节互动游戏 PPT",
+          "RAGFlow：适合 FDE 项目的企业智能体原生数据库",
+          "RAEA：用代码交给 AI 生成视频和动态图形",
+          "kk 收藏：SongLoft 个人自托管音乐服务器，可配合小爱音箱语音点歌"
+        ]
+      },
+      {
+        "id": "2026-12-29",
+        "num": "2026-12-29 · 第 1 期",
+        "title": "Orca、Matter.js 与 3D 数字人 Nobody",
+        "duration": "05:28",
+        "size": "2.5 MB",
+        "src": "./audio/2026-12-29.mp3",
+        "notes": [
+          "Orca：在同一个窗口管理多个本地编程智能体",
+          "Matter.js：配合 AI 做网页解压小游戏",
+          "Nobody：浏览器里运行的 3D 数字人"
+        ]
+      }
+    ];
+
+    const SPEEDS = [1.0, 1.25, 1.5, 2.0];
+    const audio = document.getElementById("audio");
+    const seekBar = document.getElementById("seekBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+    const playBtn = document.getElementById("playBtn");
+    const backBtn = document.getElementById("backBtn");
+    const fwdBtn = document.getElementById("fwdBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const nowLabel = document.getElementById("nowLabel");
+    const nowTitle = document.getElementById("nowTitle");
+    const episodeList = document.getElementById("episodeList");
+
+    let currentIndex = Number(localStorage.getItem("botdigest_last_index") || 0);
+    if (currentIndex < 0 || currentIndex >= EPISODES.length) currentIndex = 0;
+    let speedIndex = Number(localStorage.getItem("botdigest_speed_index") || 0);
+    if (speedIndex < 0 || speedIndex >= SPEEDS.length) speedIndex = 0;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function renderList() {
+      episodeList.innerHTML = EPISODES.map((ep, idx) => `
+        <article class="episode ${idx === currentIndex ? "active" : ""}" data-idx="${idx}">
+          <div class="ep-head" onclick="selectEpisode(${idx}, true)">
+            <div>
+              <div class="ep-num">${ep.num}</div>
+              <div class="ep-title">${ep.title}</div>
+              <div class="ep-meta">${ep.duration} · ${ep.size}</div>
+            </div>
+            <span class="ep-play-tag">${idx === currentIndex && !audio.paused ? "播放中" : "播放"}</span>
+          </div>
+          <details class="notes">
+            <summary>本集要点</summary>
+            <ul>${ep.notes.map(n => `<li>${n}</li>`).join("")}</ul>
+          </details>
+        </article>
+      `).join("");
+    }
+
+    function loadEpisode(idx, autoplay) {
+      currentIndex = idx;
+      const ep = EPISODES[idx];
+      localStorage.setItem("botdigest_last_index", String(idx));
+      audio.src = ep.src;
+      audio.playbackRate = SPEEDS[speedIndex];
+      nowLabel.textContent = ep.num;
+      nowTitle.textContent = ep.title;
+      durTime.textContent = ep.duration;
+      const savedPos = Number(localStorage.getItem("botdigest_pos_" + ep.id) || 0);
+      audio.addEventListener("loadedmetadata", () => {
+        durTime.textContent = fmtTime(audio.duration);
+        if (savedPos > 3 && savedPos < audio.duration - 5) {
+          audio.currentTime = savedPos;
+        }
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: ep.title,
+            artist: "每日 bot 汇总",
+            album: "每日 bot 汇总"
+          });
+        }
+      }, { once: true });
+      if (autoplay) audio.play().catch(() => {});
+      renderList();
+    }
+
+    window.selectEpisode = function(idx, autoplay) {
+      if (idx === currentIndex) {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+        return;
+      }
+      loadEpisode(idx, autoplay);
+    };
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    audio.addEventListener("play", () => { playBtn.textContent = "❚❚"; renderList(); });
+    audio.addEventListener("pause", () => { playBtn.textContent = "▶"; renderList(); });
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      seekBar.value = String((audio.currentTime / audio.duration) * 100);
+      curTime.textContent = fmtTime(audio.currentTime);
+      const ep = EPISODES[currentIndex];
+      localStorage.setItem("botdigest_pos_" + ep.id, String(Math.floor(audio.currentTime)));
+    });
+    audio.addEventListener("ended", () => {
+      const ep = EPISODES[currentIndex];
+      localStorage.removeItem("botdigest_pos_" + ep.id);
+      if (currentIndex + 1 < EPISODES.length) loadEpisode(currentIndex + 1, true);
+    });
+    seekBar.addEventListener("input", () => {
+      if (!audio.duration) return;
+      audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+    });
+    backBtn.addEventListener("click", () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+    fwdBtn.addEventListener("click", () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30);
+    });
+    speedBtn.addEventListener("click", () => {
+      speedIndex = (speedIndex + 1) % SPEEDS.length;
+      audio.playbackRate = SPEEDS[speedIndex];
+      speedBtn.textContent = SPEEDS[speedIndex] + "x";
+      localStorage.setItem("botdigest_speed_index", String(speedIndex));
+    });
+    nextBtn.addEventListener("click", () => {
+      loadEpisode((currentIndex + 1) % EPISODES.length, true);
+    });
+
+    speedBtn.textContent = SPEEDS[speedIndex] + "x";
+    loadEpisode(currentIndex, false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>每日 bot 汇总</title>
+    <link>https://luck0o0.github.io/fde-podcast/daily/</link>
+    <atom:link href="https://luck0o0.github.io/fde-podcast/daily/feed.xml" rel="self" type="application/rss+xml" />
+    <language>zh-cn</language>
+    <description>每天晚上把 ProductHunt、kk 和搞钱🐔 收集到的资讯汇总成一期双人对话播客，方便晚上听。</description>
+    <itunes:author>每日 bot 汇总</itunes:author>
+    <itunes:summary>每天晚上把 ProductHunt、kk 和搞钱🐔 收集到的资讯汇总成一期双人对话播客，方便晚上听。</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:category text="Technology" />
+    <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>2026-12-30｜PptxGenJS 年会互动 PPT、RAGFlow、RAEA 与 SongLoft</title>
+      <description>公开版。搞钱思路：用 PptxGenJS 批量做年会和春节互动游戏 PPT，以及 DeerFlow、Skyvern。工具与开源：RAGFlow、RAEA。kk 收藏资讯：配合小爱音箱语音点歌的自托管音乐服务器 SongLoft。未核实内容仍按原样标注。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2026-12-30.mp3" length="2836164" type="audio/mpeg" />
+      <guid isPermaLink="false">bot-digest-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 13:26:00 GMT</pubDate>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>354</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>2026-12-29｜Orca、Matter.js 与 3D 数字人 Nobody</title>
+      <description>来自 kk 收藏日报的三条内容：统一管理本地编程智能体的 Orca、配合 AI 做网页解压小游戏的 Matter.js，以及浏览器里运行的 3D 数字人 Nobody。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2026-12-29.mp3" length="2625959" type="audio/mpeg" />
+      <guid isPermaLink="false">bot-digest-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 13:24:00 GMT</pubDate>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>328</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>

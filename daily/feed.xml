@@ -14,6 +14,17 @@
     <itunes:category text="Technology" />
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>2027-01-01｜nerfstudio 3D 漫游、MiniCPM-o 与三 Agent 内容工作台</title>
+      <description>搞钱思路：用 nerfstudio 制作 3D 漫游场景并打包 AI 配音视频、用 pstack 规范 AI 编程流程（作者个人效率说法未核实），以及早期多智能体研究框架。工具与开源：面壁智能 MiniCPM-o 多模态模型、hatchet 任务编排、Bloodmotion 与 Product Hunt 新品。kk 收藏资讯：三 Agent 轮流上阵的内容工作台、腾讯实时数字人 Joi-C1-Avatar、6 个前端浮层组件规范及本地编程模型实测。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2027-01-01.mp3" length="5492503" type="audio/mpeg" />
+      <guid isPermaLink="false">bot-digest-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 13:30:00 GMT</pubDate>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>687</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>2026-12-31｜VoxCPM 配音、Page Agent 与多 Agent 管理</title>
       <description>搞钱思路：用 Page Agent 给现有网站加 AI 助手，用 Horizon 做外贸行业情报，以及 Screenshot to Code 的托管收费方式。工具与开源：VoxCPM 多语言配音，以及 Product Hunt 新品和 GitHub 趋势。kk 收藏资讯：Orca 插件、AI 软件工厂、NOCA 与 Agently。未核实内容仍按原样标注。</description>
       <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2026-12-31.mp3" length="5709633" type="audio/mpeg" />

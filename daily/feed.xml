@@ -14,6 +14,17 @@
     <itunes:category text="Technology" />
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>2026-12-31｜VoxCPM 配音、Page Agent 与多 Agent 管理</title>
+      <description>搞钱思路：用 Page Agent 给现有网站加 AI 助手，用 Horizon 做外贸行业情报，以及 Screenshot to Code 的托管收费方式。工具与开源：VoxCPM 多语言配音，以及 Product Hunt 新品和 GitHub 趋势。kk 收藏资讯：Orca 插件、AI 软件工厂、NOCA 与 Agently。未核实内容仍按原样标注。</description>
+      <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2026-12-31.mp3" length="5709633" type="audio/mpeg" />
+      <guid isPermaLink="false">bot-digest-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 13:25:00 GMT</pubDate>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>714</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>2026-12-30｜PptxGenJS 年会互动 PPT、RAGFlow、RAEA 与 SongLoft</title>
       <description>公开版。搞钱思路：用 PptxGenJS 批量做年会和春节互动游戏 PPT，以及 DeerFlow、Skyvern。工具与开源：RAGFlow、RAEA。kk 收藏资讯：配合小爱音箱语音点歌的自托管音乐服务器 SongLoft。未核实内容仍按原样标注。</description>
       <enclosure url="https://luck0o0.github.io/fde-podcast/daily/audio/2026-12-30.mp3" length="2836164" type="audio/mpeg" />
